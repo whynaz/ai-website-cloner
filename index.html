@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiteClone AI - Clone Any Landing Page with AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0a0a0f;
+            --surface: #1a1a24;
+            --border: #2a2a3a;
+            --primary: #ff6b35;
+            --secondary: #ffd60a;
+            --text: #e0e0e0;
+            --text-dim: #a0a0a0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            color: var(--text-dim);
+            font-size: 1.2rem;
+        }
+
+        .input-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .examples {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .example-btn {
+            padding: 0.4rem 0.8rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-dim);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .example-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 8px;
+            color: var(--bg);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.3s;
+            width: 100%;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-msg {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+        }
+
+        .result-section {
+            margin: 2rem 0;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-secondary {
+            padding: 0.75rem 1.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .preview-frame {
+            width: 100%;
+            height: 600px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: white;
+        }
+
+        .error {
+            background: rgba(255, 107, 53, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            padding: 1rem;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+            color: var(--text-dim);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .result-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ SiteClone AI</h1>
+            <p class="subtitle">Clone any landing page in seconds using AI</p>
+        </header>
+
+        <div id="app">
+            <div class="input-section" id="inputSection">
+                <div class="form-group">
+                    <label for="url">Website URL</label>
+                    <input type="url" id="url" placeholder="https://stripe.com">
+                    <div class="examples">
+                        <button class="example-btn" onclick="setExample('https://stripe.com')">Stripe</button>
+                        <button class="example-btn" onclick="setExample('https://linear.app')">Linear</button>
+                        <button class="example-btn" onclick="setExample('https://vercel.com')">Vercel</button>
+                        <button class="example-btn" onclick="setExample('https://notion.so')">Notion</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Or describe the website (optional)</label>
+                    <textarea id="description" placeholder="A dark-themed landing page for a crypto wallet with hero section, features grid, and CTA..."></textarea>
+                </div>
+
+                <button class="btn" onclick="generateClone()">🚀 Clone Website</button>
+            </div>
+
+            <div class="loading" id="loadingSection" style="display: none;">
+                <div class="spinner"></div>
+                <p class="loading-msg" id="loadingMsg">🔍 Analyzing website structure...</p>
+            </div>
+
+            <div class="error" id="errorSection" style="display: none;"></div>
+
+            <div class="result-section" id="resultSection" style="display: none;">
+                <div class="result-actions">
+                    <button class="btn-secondary" onclick="downloadHTML()">⬇️ Download HTML</button>
+                    <button class="btn-secondary" onclick="copyHTML()">📋 Copy Code</button>
+                    <button class="btn-secondary" onclick="reset()">🔄 Clone Another</button>
+                </div>
+                <iframe id="preview" class="preview-frame" sandbox="allow-scripts"></iframe>
+            </div>
+        </div>
+
+        <footer>
+            <p>Built with ❤️ using Claude AI | <a href="https://github.com/whynaz" style="color: var(--primary);">whynaz</a></p>
+        </footer>
+    </div>
+
+    <script>
+        const SYSTEM_PROMPT = `You are an expert frontend developer and UI designer. 
+Your job is to clone the visual design and layout of a landing page based on the provided website content/description.
+
+Rules:
+- Output ONLY raw HTML with inline CSS and vanilla JS (no markdown, no explanations, no backticks)
+- Create a visually accurate clone of the described website
+- Use modern CSS (flexbox, grid, gradients, animations)
+- Make it responsive (mobile-friendly)
+- Include realistic placeholder content matching the original
+- Keep it a single HTML file — all CSS and JS inline
+- Match the color scheme, typography feel, and layout structure as closely as possible
+- Add hover effects and smooth transitions
+- DO NOT include any external dependencies or CDN links
+- The output must start with <!DOCTYPE html> and be valid HTML`;
+
+        const loadingMessages = [
+            "🔍 Analyzing website structure...",
+            "🎨 Extracting visual design patterns...",
+            "⚡ Generating HTML & CSS...",
+            "✨ Polishing the final result..."
+        ];
+
+        let clonedHTML = '';
+        let loadingInterval;
+
+        function setExample(url) {
+            document.getElementById('url').value = url;
+        }
+
+        function showSection(section) {
+            document.getElementById('inputSection').style.display = section === 'input' ? 'block' : 'none';
+            document.getElementById('loadingSection').style.display = section === 'loading' ? 'block' : 'none';
+            document.getElementById('resultSection').style.display = section === 'result' ? 'block' : 'none';
+        }
+
+        function showError(msg) {
+            const errorEl = document.getElementById('errorSection');
+            errorEl.textContent = msg;
+            errorEl.style.display = 'block';
+            setTimeout(() => errorEl.style.display = 'none', 5000);
+        }
+
+        async function generateClone() {
+            const url = document.getElementById('url').value.trim();
+            const description = document.getElementById('description').value.trim();
+
+            if (!url && !description) {
+                showError('Please enter a URL or describe the website.');
+                return;
+            }
+
+            showSection('loading');
+
+            // Cycle loading messages
+            let msgIdx = 0;
+            document.getElementById('loadingMsg').textContent = loadingMessages[0];
+            loadingInterval = setInterval(() => {
+                msgIdx = (msgIdx + 1) % loadingMessages.length;
+                document.getElementById('loadingMsg').textContent = loadingMessages[msgIdx];
+            }, 2200);
+
+            const userPrompt = `Clone this website as a landing page:
+URL: ${url || 'Not provided'}
+Description: ${description || 'Not provided'}
+
+Generate a complete single-page HTML clone. Match the layout, colors, typography, and sections as closely as possible. Make it look professional and pixel-perfect.`;
+
+            try {
+                // Note: This is a demo - in production, proxy API calls through a backend
+                const apiKey = prompt('Enter your Anthropic API key (or cancel to see demo):');
+                
+                if (!apiKey) {
+                    // Demo mode - show placeholder
+                    clonedHTML = generateDemoHTML(url || 'Demo Site');
+                    clearInterval(loadingInterval);
+                    showResult();
+                    return;
+                }
+
+                const response = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-api-key': apiKey,
+                        'anthropic-version': '2023-06-01'
+                    },
+                    body: JSON.stringify({
+                        model: 'claude-sonnet-4-20250514',
+                        max_tokens: 8000,
+                        system: SYSTEM_PROMPT,
+                        messages: [{ role: 'user', content: userPrompt }]
+                    })
+                });
+
+                clearInterval(loadingInterval);
+
+                if (!response.ok) {
+                    const err = await response.json();
+                    throw new Error(err.error?.message || 'API request failed');
+                }
+
+                const data = await response.json();
+                const rawHTML = data.content
+                    .filter(b => b.type === 'text')
+                    .map(b => b.text)
+                    .join('');
+
+                // Strip markdown fences if present
+                clonedHTML = rawHTML
+                    .replace(/^```html\n?/i, '')
+                    .replace(/^```\n?/i, '')
+                    .replace(/\n?```$/i, '')
+                    .trim();
+
+                showResult();
+            } catch (e) {
+                clearInterval(loadingInterval);
+                showSection('input');
+                showError(e.message || 'Failed to generate clone');
+            }
+        }
+
+        function generateDemoHTML(siteName) {
+            return `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${siteName} Clone</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+        .hero {
+            max-width: 800px;
+        }
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: fadeIn 1s;
+        }
+        p {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        .cta {
+            padding: 1rem 2rem;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .cta:hover {
+            transform: scale(1.05);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>🚀 ${siteName}</h1>
+        <p>This is a demo clone. Enter your Anthropic API key to generate real clones.</p>
+        <button class="cta">Get Started</button>
+    </div>
+</body>
+</html>`;
+        }
+
+        function showResult() {
+            showSection('result');
+            const iframe = document.getElementById('preview');
+            const doc = iframe.contentDocument || iframe.contentWindow.document;
+            doc.open();
+            doc.write(clonedHTML);
+            doc.close();
+        }
+
+        function downloadHTML() {
+            const blob = new Blob([clonedHTML], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'cloned-website.html';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function copyHTML() {
+            navigator.clipboard.writeText(clonedHTML).then(() => {
+                alert('✅ HTML copied to clipboard!');
+            });
+        }
+
+        function reset() {
+            showSection('input');
+            document.getElementById('url').value = '';
+            document.getElementById('description').value = '';
+            clonedHTML = '';
+        }
+    </script>
+</body>
+</html>
